@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- skill:chrome -->
+<style>
+/* Credit line — bottom-right */
+.design-ui-credit {
+  position: fixed;
+  bottom: 12px;
+  right: 12px;
+  font: 11px/1 system-ui, sans-serif;
+  color: rgba(128,128,128,0.5);
+  pointer-events: none;
+  z-index: 2147483647;
+  transition: opacity 0.4s ease;
+  user-select: none;
+  letter-spacing: 0.02em;
+}
+
+/* Hide chrome on touch devices */
+@media (hover: none) {
+  .design-ui-credit { display: none; }
+}
+
+/* Print fixes */
+@media print {
+  * {
+    transition: none !important;
+    animation: none !important;
+    box-shadow: none !important;
+  }
+  body {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .design-ui-credit { display: none !important; }
+}
+
+</style>
+<script>
+(function () {
+    // Design-ui pages are single compositions, so the whole body is editable.
+    function markEditable() {
+        document.body.classList.add('artifact-editable');
+    }
+
+    // Credit badge with idle-fade. Hover devices only.
+    function initChromeUI() {
+        if (!matchMedia('(hover: hover)').matches) return;
+
+        var credit = document.createElement('div');
+        credit.className = 'design-ui-credit';
+        credit.setAttribute('aria-hidden', 'true');
+        credit.innerHTML = '\u{1F49C} by ClickUp Brain';
+        document.body.appendChild(credit);
+
+        var timer = null;
+        var fade = function (out) { credit.style.opacity = out ? '0' : ''; };
+        fade(true);
+        var show = function () {
+            fade(false);
+            clearTimeout(timer);
+            timer = setTimeout(function () { fade(true); }, 3000);
+        };
+        document.addEventListener('mousemove', show);
+        show();
+    }
+
+    function init() {
+        markEditable();
+        initChromeUI();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
+
+</script>
+<!-- /skill:chrome -->
+<!-- skill:libraries -->
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js" integrity="sha384-wHFvAtjmgnkA2PJcMsDaCgdipf7X7YV44X/igbLHpvGiq6T5/PvFKl93grpvtbQT" crossorigin="anonymous"></script>
+<script>document.addEventListener("DOMContentLoaded",()=>lucide.createIcons())</script>
+<!-- /skill:libraries -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prestonabd – Men's Accessories</title>
+<meta name="description" content="Premium men's accessories. Bracelets, chains, and wallets. Shop now at Prestonabd.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --text-primary: oklch(12% 0.01 220);
+  --text-secondary: oklch(38% 0.008 220);
+  --text-muted: oklch(52% 0.006 220);
+  --bg-main: oklch(98% 0.003 220);
+  --bg-card: oklch(99.5% 0.002 220);
+  --bg-elevated: oklch(100% 0.001 220);
+  --accent: oklch(55% 0.18 250);
+  --accent-hover: oklch(48% 0.2 250);
+  --accent-light: oklch(94% 0.03 250);
+  --border: oklch(91% 0.005 220);
+  --border-hover: oklch(82% 0.01 220);
+  --success: oklch(55% 0.15 155);
+  --success-light: oklch(94% 0.03 155);
+  --whatsapp: oklch(58% 0.17 155);
+  --whatsapp-hover: oklch(52% 0.18 155);
+  --sale: oklch(55% 0.2 25);
+  --overlay: oklch(12% 0.01 220 / 0.6);
+  --shadow-sm: 0 1px 3px oklch(12% 0.01 220 / 0.04);
+  --shadow-md: 0 4px 16px oklch(12% 0.01 220 / 0.06);
+  --shadow-lg: 0 12px 40px oklch(12% 0.01 220 / 0.1);
+  --radius: 10px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg-main);
+  color: var(--text-primary);
+  line-height: 1.5;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  text-wrap: balance;
+}
+
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+img { display: block; max-width: 100%; }
+
+.container { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+
+/* Announcement Bar */
+.announcement {
+  background: var(--text-primary);
+  color: oklch(95% 0.005 220);
+  text-align: center;
+  padding: 10px 20px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Header */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  text-transform: uppercase;
+}
+
+.logo span { color: var(--accent); }
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+
+.nav-links a {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color 150ms var(--ease);
+  position: relative;
+}
+
+.nav-links a:hover, .nav-links a.active {
+  color: var(--text-primary);
+}
+
+.nav-links a.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 1px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.cart-btn {
+  position: relative;
+  padding: 8px;
+  border-radius: 8px;
+  transition: background 150ms;
+}
+
+.cart-btn:hover { background: var(--accent-light); }
+
+.cart-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 18px;
+  height: 18px;
+  background: var(--accent);
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 700;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0);
+  transition: all 200ms var(--ease);
+}
+
+.cart-badge.visible { opacity: 1; transform: scale(1); }
+
+.mobile-menu-btn { display: none; padding: 8px; }
+
+/* Hero */
+.hero {
+  padding: 80px 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, oklch(90% 0.04 250 / 0.3), transparent 60%);
+  pointer-events: none;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 16px;
+  line-height: 1.1;
+}
+
+.hero p {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  max-width: 50ch;
+  margin: 0 auto 32px;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  background: var(--text-primary);
+  color: oklch(96% 0.005 220);
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: transform 150ms var(--ease), box-shadow 150ms;
+}
+
+.hero-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Categories */
+.categories {
+  padding: 48px 0 64px;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+}
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.cat-card {
+  position: relative;
+  aspect-ratio: 4/3;
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.cat-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms var(--ease);
+}
+
+.cat-card:hover img { transform: scale(1.06); }
+
+.cat-card .overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, oklch(12% 0.01 220 / 0.7), transparent 60%);
+  display: flex;
+  align-items: flex-end;
+  padding: 20px;
+}
+
+.cat-card .overlay h3 {
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* Products */
+.products-section { padding: 32px 0 64px; }
+
+.products-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.product-card {
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  transition: transform 300ms var(--ease), box-shadow 300ms var(--ease);
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.product-img {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: oklch(95% 0.005 220);
+}
+
+.product-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms var(--ease);
+}
+
+.product-card:hover .product-img img { transform: scale(1.05); }
+
+.badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.badge-sale { background: var(--sale); color: white; }
+.badge-new { background: var(--accent); color: white; }
+
+.product-actions {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  right: 10px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all 250ms var(--ease);
+}
+
+.product-card:hover .product-actions {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.add-cart-btn {
+  width: 100%;
+  padding: 10px;
+  background: var(--bg-elevated);
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: background 150ms;
+  box-shadow: var(--shadow-sm);
+}
+
+.add-cart-btn:hover { background: var(--accent-light); }
+
+.product-details {
+  padding: 14px 16px 16px;
+}
+
+.product-name {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.product-price {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-feature-settings: 'tnum';
+}
+
+.price-now {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.price-was {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+/* Cart Drawer */
+.cart-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay);
+  z-index: 2000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms var(--ease);
+}
+
+.cart-overlay.open { opacity: 1; pointer-events: all; }
+
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(400px, 90vw);
+  background: var(--bg-elevated);
+  z-index: 2001;
+  transform: translateX(100%);
+  transition: transform 350ms var(--ease);
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-drawer.open { transform: translateX(0); }
+
+.cart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cart-header h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.cart-close {
+  padding: 4px;
+  color: var(--text-secondary);
+}
+
+.cart-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 24px;
+}
+
+.cart-empty {
+  text-align: center;
+  padding: 48px 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.cart-item {
+  display: flex;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.cart-item-img {
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: oklch(95% 0.005 220);
+}
+
+.cart-item-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cart-item-info { flex: 1; }
+
+.cart-item-name {
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.cart-item-price {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-feature-settings: 'tnum';
+}
+
+.cart-item-qty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.qty-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: all 150ms;
+}
+
+.qty-btn:hover { border-color: var(--text-primary); color: var(--text-primary); }
+
+.qty-value {
+  font-size: 0.85rem;
+  font-weight: 600;
+  min-width: 20px;
+  text-align: center;
+  font-feature-settings: 'tnum';
+}
+
+.cart-item-remove {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  padding: 4px;
+  align-self: flex-start;
+  transition: color 150ms;
+}
+
+.cart-item-remove:hover { color: var(--sale); }
+
+.cart-footer {
+  padding: 20px 24px;
+  border-top: 1px solid var(--border);
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.cart-total-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.cart-total-value {
+  font-size: 1.2rem;
+  font-weight: 700;
+  font-feature-settings: 'tnum';
+}
+
+.checkout-btn {
+  width: 100%;
+  padding: 14px;
+  background: var(--whatsapp);
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 150ms, transform 150ms var(--ease);
+}
+
+.checkout-btn:hover {
+  background: var(--whatsapp-hover);
+  transform: translateY(-1px);
+}
+
+.checkout-note {
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 10px;
+}
+
+/* Product Detail Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay);
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms var(--ease);
+}
+
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+
+.modal {
+  background: var(--bg-elevated);
+  border-radius: 16px;
+  max-width: 800px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  transform: scale(0.95) translateY(10px);
+  transition: transform 350ms var(--ease);
+}
+
+.modal-overlay.open .modal { transform: scale(1) translateY(0); }
+
+.modal-img {
+  aspect-ratio: 1;
+  background: oklch(95% 0.005 220);
+  border-radius: 16px 0 0 16px;
+  overflow: hidden;
+}
+
+.modal-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modal-content {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.modal-name {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.modal-price {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-feature-settings: 'tnum';
+}
+
+.modal-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.modal-add-btn {
+  padding: 14px 24px;
+  background: var(--text-primary);
+  color: oklch(96% 0.005 220);
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: transform 150ms var(--ease);
+}
+
+.modal-add-btn:hover { transform: translateY(-2px); }
+
+/* Footer */
+.footer {
+  margin-top: 80px;
+  background: var(--text-primary);
+  color: oklch(80% 0.005 220);
+  padding: 48px 0 24px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-brand .logo { color: oklch(96% 0.005 220); margin-bottom: 12px; display: block; }
+
+.footer-brand p {
+  font-size: 0.85rem;
+  color: oklch(65% 0.005 220);
+  line-height: 1.6;
+  max-width: 30ch;
+}
+
+.footer h4 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: oklch(90% 0.005 220);
+  margin-bottom: 14px;
+  letter-spacing: 0.02em;
+}
+
+.footer-links-list { list-style: none; }
+.footer-links-list li { margin-bottom: 8px; }
+.footer-links-list a {
+  font-size: 0.82rem;
+  color: oklch(60% 0.005 220);
+  transition: color 150ms;
+}
+.footer-links-list a:hover { color: oklch(90% 0.005 220); }
+
+.footer-bottom {
+  border-top: 1px solid oklch(25% 0.01 220);
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  color: oklch(50% 0.005 220);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .mobile-menu-btn { display: block; }
+  .hero { padding: 48px 0; }
+  .hero h1 { font-size: 2rem; }
+  .cat-grid { grid-template-columns: 1fr; gap: 12px; }
+  .cat-card { aspect-ratio: 16/9; }
+  .product-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .product-actions { opacity: 1; transform: translateY(0); }
+  .modal { grid-template-columns: 1fr; }
+  .modal-img { border-radius: 16px 16px 0 0; aspect-ratio: 4/3; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.product-card {
+  animation: fadeUp 400ms var(--ease) backwards;
+}
+
+.product-card:nth-child(1) { animation-delay: 50ms; }
+.product-card:nth-child(2) { animation-delay: 100ms; }
+.product-card:nth-child(3) { animation-delay: 150ms; }
+.product-card:nth-child(4) { animation-delay: 200ms; }
+.product-card:nth-child(5) { animation-delay: 250ms; }
+.product-card:nth-child(6) { animation-delay: 300ms; }
+.product-card:nth-child(7) { animation-delay: 350ms; }
+.product-card:nth-child(8) { animation-delay: 400ms; }
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--text-primary);
+  color: oklch(96% 0.005 220);
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  z-index: 5000;
+  transition: transform 300ms var(--ease);
+  box-shadow: var(--shadow-lg);
+}
+
+.toast.visible { transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- Announcement -->
+<div class="announcement">
+  Free delivery on orders over ৳1000 &nbsp;•&nbsp; Cash on Delivery Available
+</div>
+
+<!-- Header -->
+<header class="header">
+  <div class="container header-inner">
+    <a href="#" class="logo" onclick="showPage('home')">PRESTON<span>ABD</span></a>
+    <nav class="nav-links">
+      <a href="#" class="active" data-page="home" onclick="showPage('home')">Home</a>
+      <a href="#" data-page="bracelets" onclick="showPage('bracelets')">Bracelets</a>
+      <a href="#" data-page="chains" onclick="showPage('chains')">Chains</a>
+      <a href="#" data-page="wallets" onclick="showPage('wallets')">Wallets</a>
+    </nav>
+    <div class="header-actions">
+      <button class="cart-btn" onclick="toggleCart()">
+        <i data-lucide="shopping-bag" style="width:22px;height:22px;color:var(--text-primary)"></i>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+      <button class="mobile-menu-btn" onclick="toggleMobileNav()">
+        <i data-lucide="menu" style="width:22px;height:22px;color:var(--text-primary)"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Main Content -->
+<main id="mainContent">
+  <!-- Home Page -->
+  <div id="page-home">
+    <section class="hero">
+      <div class="container">
+        <h1>Accessories That<br>Define You</h1>
+        <p>Premium bracelets, chains, and wallets for men who don't settle. Crafted bold, priced fair.</p>
+        <a href="#" class="hero-cta" onclick="showPage('bracelets')">
+          Shop Collection
+          <i data-lucide="arrow-right" style="width:16px;height:16px"></i>
+        </a>
+      </div>
+    </section>
+
+    <section class="categories">
+      <div class="container">
+        <h2 class="section-title">Shop by Category</h2>
+        <div class="cat-grid">
+          <div class="cat-card" onclick="showPage('bracelets')">
+            <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=600&h=450&fit=crop" alt="Bracelets">
+            <div class="overlay"><h3>Bracelets</h3></div>
+          </div>
+          <div class="cat-card" onclick="showPage('chains')">
+            <img src="https://images.unsplash.com/photo-1599643477877-530eb83abc8e?w=600&h=450&fit=crop" alt="Chains">
+            <div class="overlay"><h3>Chains</h3></div>
+          </div>
+          <div class="cat-card" onclick="showPage('wallets')">
+            <img src="https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&h=450&fit=crop" alt="Wallets">
+            <div class="overlay"><h3>Wallets</h3></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="products-section">
+      <div class="container">
+        <div class="products-header">
+          <h2 class="section-title">Best Sellers</h2>
+        </div>
+        <div class="product-grid" id="featuredGrid"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Collection Pages -->
+  <div id="page-bracelets" style="display:none">
+    <section class="products-section" style="padding-top:48px">
+      <div class="container">
+        <h2 class="section-title">Bracelets</h2>
+        <p style="color:var(--text-secondary);margin-bottom:28px;font-size:0.9rem">Bold wrist game. Every piece built to last.</p>
+        <div class="product-grid" id="braceletsGrid"></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="page-chains" style="display:none">
+    <section class="products-section" style="padding-top:48px">
+      <div class="container">
+        <h2 class="section-title">Chains</h2>
+        <p style="color:var(--text-secondary);margin-bottom:28px;font-size:0.9rem">Layer up or go solo. Premium chains for every fit.</p>
+        <div class="product-grid" id="chainsGrid"></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="page-wallets" style="display:none">
+    <section class="products-section" style="padding-top:48px">
+      <div class="container">
+        <h2 class="section-title">Wallets</h2>
+        <p style="color:var(--text-secondary);margin-bottom:28px;font-size:0.9rem">Carry with confidence. Slim, functional, premium leather.</p>
+        <div class="product-grid" id="walletsGrid"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- Cart Drawer -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<aside class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h2>Your Cart</h2>
+    <button class="cart-close" onclick="toggleCart()">
+      <i data-lucide="x" style="width:20px;height:20px"></i>
+    </button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">Your cart is empty</div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-value" id="cartTotal">৳0</span>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.612.616l4.529-1.47A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.317 0-4.478-.698-6.283-1.893l-.44-.295-2.873.932.96-2.822-.322-.47A9.935 9.935 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+      Order via WhatsApp
+    </button>
+    <p class="checkout-note">We'll confirm your order and arrange delivery via WhatsApp</p>
+  </div>
+</aside>
+
+<!-- Product Detail Modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="productModal">
+    <div class="modal-img"><img id="modalImg" src="" alt=""></div>
+    <div class="modal-content">
+      <h2 class="modal-name" id="modalName"></h2>
+      <div class="modal-price" id="modalPrice"></div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <button class="modal-add-btn" id="modalAddBtn">Add to Cart</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo">PRESTON<span>ABD</span></span>
+        <p>Premium men's accessories. Bold style, fair prices, delivered across Bangladesh.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul class="footer-links-list">
+          <li><a href="#" onclick="showPage('bracelets')">Bracelets</a></li>
+          <li><a href="#" onclick="showPage('chains')">Chains</a></li>
+          <li><a href="#" onclick="showPage('wallets')">Wallets</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Info</h4>
+        <ul class="footer-links-list">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">Return Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="footer-links-list">
+          <li><a href="https://wa.me/8801805210515">WhatsApp</a></li>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Prestonabd. All rights reserved.</span>
+      <span>Dhaka, Bangladesh</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// =============================================
+// AUTO-SYNC: Reads products from localStorage
+// When you add/edit/delete in admin.html,
+// this shop updates automatically on next load.
+// =============================================
+
+const PRODUCTS_STORAGE_KEY = 'prestonabd_products';
+const CART_STORAGE_KEY = 'prestonabd_cart';
+
+// Fallback products (used only if localStorage is empty)
+const DEFAULT_PRODUCTS = [
+  { id: 1, name: "Titan Link Bracelet", category: "bracelets", price: 850, originalPrice: 1600, image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=600&h=600&fit=crop", badge: "sale", desc: "Heavy-duty stainless steel link bracelet with a brushed titanium finish. Adjustable clasp fits most wrist sizes." },
+  { id: 2, name: "Obsidian Bead Bracelet", category: "bracelets", price: 520, originalPrice: 980, image: "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=600&h=600&fit=crop", badge: "sale", desc: "Natural obsidian stone beads on elastic cord. Matte black finish with a single gold accent bead." },
+  { id: 3, name: "Viking Cuff Bracelet", category: "bracelets", price: 1150, originalPrice: 2200, image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600&h=600&fit=crop", badge: "sale", desc: "Open cuff design with Norse-inspired engravings. Solid stainless steel, one size fits most." },
+  { id: 4, name: "Leather Wrap Bracelet", category: "bracelets", price: 680, originalPrice: 1200, image: "https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?w=600&h=600&fit=crop", badge: "sale", desc: "Genuine leather double-wrap bracelet with magnetic clasp. Available in brown and black." },
+  { id: 5, name: "Anchor Chain Bracelet", category: "bracelets", price: 750, originalPrice: null, image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&h=600&fit=crop", badge: "new", desc: "Maritime-inspired anchor chain in polished silver steel. Lobster clasp closure, 21cm length." },
+  { id: 6, name: "Paracord Survival Bracelet", category: "bracelets", price: 420, originalPrice: 750, image: "https://images.unsplash.com/photo-1609587312208-cea54be969e7?w=600&h=600&fit=crop", badge: "sale", desc: "Military-grade paracord weave with steel buckle. Functional and stylish for everyday wear." },
+  { id: 7, name: "Cuban Link Chain", category: "chains", price: 1450, originalPrice: 2800, image: "https://images.unsplash.com/photo-1599643477877-530eb83abc8e?w=600&h=600&fit=crop", badge: "sale", desc: "Classic Cuban link in 18K gold plating over stainless steel. 5mm width, 55cm length. Tarnish-resistant." },
+  { id: 8, name: "Figaro Chain Necklace", category: "chains", price: 980, originalPrice: 1800, image: "https://images.unsplash.com/photo-1515562141589-67f0d932b7f6?w=600&h=600&fit=crop", badge: "sale", desc: "Alternating link pattern in polished silver steel. 4mm width, lightweight daily wear piece." },
+  { id: 9, name: "Rope Chain Gold", category: "chains", price: 1250, originalPrice: null, image: "https://images.unsplash.com/photo-1600721391776-b5cd0e0048f9?w=600&h=600&fit=crop", badge: "new", desc: "Twisted rope pattern with rich gold plating. 3mm width, perfect for layering with pendants." },
+  { id: 10, name: "Box Chain Silver", category: "chains", price: 780, originalPrice: 1400, image: "https://images.unsplash.com/photo-1611085583191-a3b181a88401?w=600&h=600&fit=crop", badge: "sale", desc: "Square-link box chain in polished silver. Minimal, clean, goes with everything. 50cm length." },
+  { id: 11, name: "Snake Chain Necklace", category: "chains", price: 890, originalPrice: 1650, image: "https://images.unsplash.com/photo-1603974372039-adc49044b6bd?w=600&h=600&fit=crop", badge: "sale", desc: "Smooth snake-style chain with liquid-like flexibility. Sits flat against the chest. Premium clasp." },
+  { id: 12, name: "Slim Bifold Wallet", category: "wallets", price: 1350, originalPrice: 2400, image: "https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&h=600&fit=crop", badge: "sale", desc: "Genuine leather slim bifold. 6 card slots, 2 note compartments, RFID blocking. Front pocket friendly." },
+  { id: 13, name: "Cardholder Minimalist", category: "wallets", price: 680, originalPrice: 1100, image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=600&fit=crop", badge: "sale", desc: "Ultra-slim card holder in premium leather. Holds 5-7 cards with center cash slot. Perfect minimalist carry." },
+  { id: 14, name: "Long Wallet Classic", category: "wallets", price: 1850, originalPrice: null, image: "https://images.unsplash.com/photo-1624996379697-f01d168b1a52?w=600&h=600&fit=crop", badge: "new", desc: "Classic long wallet in genuine cowhide leather. Multiple compartments for cards, cash, and phone. Zipper closure." },
+  { id: 15, name: "Money Clip Wallet", category: "wallets", price: 950, originalPrice: 1600, image: "https://images.unsplash.com/photo-1618403088890-3d9ff6f4c8b1?w=600&h=600&fit=crop", badge: "sale", desc: "Leather-wrapped money clip with 3 card slots. Stainless steel clip holds 10+ bills securely." },
+];
+
+// Load products: localStorage first, fallback to defaults
+function getProducts() {
+  const stored = localStorage.getItem(PRODUCTS_STORAGE_KEY);
+  if (stored) {
+    try { return JSON.parse(stored); } catch(e) {}
+  }
+  // First visit: seed localStorage with defaults
+  localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(DEFAULT_PRODUCTS));
+  return [...DEFAULT_PRODUCTS];
+}
+
+// Listen for changes from admin panel (even in another tab!)
+window.addEventListener('storage', function(e) {
+  if (e.key === PRODUCTS_STORAGE_KEY) {
+    products = getProducts();
+    renderAllGrids();
+  }
+});
+
+// Also re-check on tab focus (catches same-tab localStorage edits)
+document.addEventListener('visibilitychange', function() {
+  if (!document.hidden) {
+    const fresh = getProducts();
+    if (JSON.stringify(fresh) !== JSON.stringify(products)) {
+      products = fresh;
+      renderAllGrids();
+    }
+  }
+});
+
+// State
+let products = getProducts();
+let cart = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || '[]');
+let currentPage = 'home';
+
+// Init
+function init() {
+  renderAllGrids();
+  updateCartBadge();
+  lucide.createIcons();
+}
+
+function renderAllGrids() {
+  renderGrid('featuredGrid', products.slice(0, 8));
+  renderGrid('braceletsGrid', products.filter(p => p.category === 'bracelets'));
+  renderGrid('chainsGrid', products.filter(p => p.category === 'chains'));
+  renderGrid('walletsGrid', products.filter(p => p.category === 'wallets'));
+  lucide.createIcons();
+}
+
+function renderGrid(gridId, items) {
+  const grid = document.getElementById(gridId);
+  if (!grid) return;
+  
+  if (items.length === 0) {
+    grid.innerHTML = '<p style="color:var(--text-muted);font-size:0.9rem;padding:32px 0">No products in this category yet. Add some from the admin panel!</p>';
+    return;
+  }
+
+  grid.innerHTML = items.map((p, i) => `
+    <div class="product-card" style="animation-delay:${i * 50}ms" onclick="openModal(${p.id})">
+      <div class="product-img">
+        <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22260%22 height=%22260%22><rect fill=%22%23f0f0f0%22 width=%22260%22 height=%22260%22/><text x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%23999%22 font-size=%2214%22>No Image</text></svg>'">
+        <span class="badge badge-${p.badge}">${p.badge === 'sale' ? 'Sale' : 'New'}</span>
+        <div class="product-actions">
+          <button class="add-cart-btn" onclick="event.stopPropagation(); addToCart(${p.id})">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-details">
+        <div class="product-name">${p.name}</div>
+        <div class="product-price">
+          <span class="price-now">৳${p.price.toLocaleString()}</span>
+          ${p.originalPrice ? `<span class="price-was">৳${p.originalPrice.toLocaleString()}</span>` : ''}
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// Pages
+function showPage(page) {
+  document.querySelectorAll('[id^="page-"]').forEach(el => el.style.display = 'none');
+  document.getElementById(`page-${page}`).style.display = 'block';
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.toggle('active', a.dataset.page === page);
+  });
+  currentPage = page;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  lucide.createIcons();
+}
+
+// Cart
+function addToCart(id) {
+  const product = products.find(p => p.id === id);
+  if (!product) return;
+  const existing = cart.find(item => item.id === id);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ ...product, qty: 1 });
+  }
+  saveCart();
+  showToast(`${product.name} added to cart`);
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(item => item.id !== id);
+  saveCart();
+  renderCart();
+}
+
+function updateQty(id, delta) {
+  const item = cart.find(i => i.id === id);
+  if (item) {
+    item.qty += delta;
+    if (item.qty <= 0) { removeFromCart(id); return; }
+  }
+  saveCart();
+  renderCart();
+}
+
+function saveCart() {
+  localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+  updateCartBadge();
+}
+
+function updateCartBadge() {
+  const count = cart.reduce((sum, item) => sum + item.qty, 0);
+  const badge = document.getElementById('cartBadge');
+  badge.textContent = count;
+  badge.classList.toggle('visible', count > 0);
+}
+
+function toggleCart() {
+  const overlay = document.getElementById('cartOverlay');
+  const drawer = document.getElementById('cartDrawer');
+  const isOpen = drawer.classList.contains('open');
+  overlay.classList.toggle('open', !isOpen);
+  drawer.classList.toggle('open', !isOpen);
+  document.body.style.overflow = isOpen ? '' : 'hidden';
+  if (!isOpen) renderCart();
+}
+
+function renderCart() {
+  const container = document.getElementById('cartItems');
+  const footer = document.getElementById('cartFooter');
+
+  if (cart.length === 0) {
+    container.innerHTML = '<div class="cart-empty">Your cart is empty</div>';
+    footer.style.display = 'none';
+    return;
+  }
+
+  footer.style.display = 'block';
+  const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  document.getElementById('cartTotal').textContent = `৳${total.toLocaleString()}`;
+
+  container.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div class="cart-item-img"><img src="${item.image}" alt="${item.name}"></div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">৳${item.price.toLocaleString()} × ${item.qty}</div>
+        <div class="cart-item-qty">
+          <button class="qty-btn" onclick="updateQty(${item.id}, -1)">−</button>
+          <span class="qty-value">${item.qty}</span>
+          <button class="qty-btn" onclick="updateQty(${item.id}, 1)">+</button>
+        </div>
+      </div>
+      <button class="cart-item-remove" onclick="removeFromCart(${item.id})">
+        <i data-lucide="trash-2" style="width:14px;height:14px"></i>
+      </button>
+    </div>
+  `).join('');
+  lucide.createIcons();
+}
+
+// Checkout via WhatsApp
+function checkout() {
+  if (cart.length === 0) return;
+
+  const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  let message = `🛒 *New Order from Prestonabd*\n\n`;
+  cart.forEach(item => {
+    message += `• ${item.name} x${item.qty} — ৳${(item.price * item.qty).toLocaleString()}\n`;
+  });
+  message += `\n*Total: ৳${total.toLocaleString()}*\n\n`;
+  message += `Please confirm availability and delivery details. Thank you!`;
+
+  const encoded = encodeURIComponent(message);
+  window.open(`https://wa.me/8801805210515?text=${encoded}`, '_blank');
+}
+
+// Product Modal
+function openModal(id) {
+  const p = products.find(pr => pr.id === id);
+  if (!p) return;
+  document.getElementById('modalImg').src = p.image;
+  document.getElementById('modalName').textContent = p.name;
+  document.getElementById('modalPrice').innerHTML = `
+    <span class="price-now">৳${p.price.toLocaleString()}</span>
+    ${p.originalPrice ? `<span class="price-was">৳${p.originalPrice.toLocaleString()}</span>` : ''}
+  `;
+  document.getElementById('modalDesc').textContent = p.desc || 'No description available.';
+  document.getElementById('modalAddBtn').onclick = () => { addToCart(id); closeModal(); };
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e && e.target !== document.getElementById('modalOverlay')) return;
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Toast
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('visible');
+  setTimeout(() => toast.classList.remove('visible'), 2000);
+}
+
+// Mobile nav
+function toggleMobileNav() {
+  const nav = document.querySelector('.nav-links');
+  if (nav.style.display === 'flex') {
+    nav.style.display = 'none';
+  } else {
+    nav.style.display = 'flex';
+    nav.style.position = 'absolute';
+    nav.style.top = '100%';
+    nav.style.left = '0';
+    nav.style.right = '0';
+    nav.style.background = 'var(--bg-elevated)';
+    nav.style.flexDirection = 'column';
+    nav.style.padding = '20px';
+    nav.style.borderBottom = '1px solid var(--border)';
+    nav.style.gap = '16px';
+    nav.style.boxShadow = 'var(--shadow-md)';
+  }
+}
+
+// Keyboard shortcuts
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeModal();
+    if (document.getElementById('cartDrawer').classList.contains('open')) toggleCart();
+  }
+});
+
+// Init on load
+init();
+</script>
+</body>
+</html>
